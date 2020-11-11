@@ -106,8 +106,7 @@ This section describes common configuration node.
 
 ### Catalogue or Data **set**
 
-This configuration section define a **set** of data collections. It is used globally in the [`data` node](#data-node) to declare all the [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) of the benchmark and in the [`service_providers.data.catalogue` node](#service_providersdatacatalogue-node) to declare the [Target Site Sets](Catalogue-Sets#target-site-sets).
-
+This configuration section define a **set** of data collections. It is used globally in the [`data` node](#data-node) to declare all the [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) of the benchmark and in the [`service_providers.data.catalogue` node](#serviabout
 > 💡 More information about the sets and their relationships in the [Catalogue Sets](Catalogue-Sets) page.
 
 Each value of the `sets` dictionary contains:
