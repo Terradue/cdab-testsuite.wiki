@@ -41,11 +41,13 @@ docker cp config.yaml testsite-1:config.yaml
 
 In this first benchmark, we will run the 2 first Test Scenarios [TS01](Test-Scenarios-Description#ts01) and [TS02](Test-Scenarios-Description#ts02) on [Copernicus Open Access Hub](https://scihub.copernicus.eu/).
 
+The first one will benchmark basic data access functions with several catalog saearches and then a single download:
+
 ```console
 docker exec -it testsite-1 cdab-client -v -tsn=testsite-1 -tn=SciHub TS01
 ```
 
-The Test will begin and wuickly you console will output something similar to
+The Test will begin and quickly you console will output something similar to
 
 ```console
 2020-11-11 13:22:04,645 [1] INFO  cdabtesttools.MainClass - ===============================
@@ -118,6 +120,8 @@ The file contains all the metrics for each [Test Case](Test-Scenarios-Descriptio
 
 Let's now start the second Test Scenario [TS02](Test-Scenarios-Description#ts02)
 
+This first one will benchmark more advanced data access function with several catalog saearches and then multiple parallel downloads:
+
 ```console
 docker exec -it testsite-1 cdab-client -v -tsn=testsite-1 -tn=SciHub TS02
 ```
@@ -162,15 +166,127 @@ Again the output of the console will show the progress of the Test Case
 ...
 ```
 
-Once completed
+After some minutes, once completed...
 
 ```console
-
+2020-11-11 13:51:55,497 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - [6] 617.3MB downloaded (file #1:98.0% / total:98.1%) [2.2MB/s]
+2020-11-11 13:51:57,140 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - [6] 623.6MB downloaded (file #1:99.0% / total:99.1%) [2.2MB/s]
+2020-11-11 13:51:58,713 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - Average Response Time : 314ms
+2020-11-11 13:51:58,713 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - Peak Response Time : 320ms
+2020-11-11 13:51:58,713 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - Error Rate : 0%
+2020-11-11 13:51:58,713 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - average Concurrency : 1.62#
+2020-11-11 13:51:58,713 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - peak Concurrency : 2#
+2020-11-11 13:51:58,714 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - Max Size : 660220058bytes
+2020-11-11 13:51:58,715 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - Total Size : 968718082bytes
+2020-11-11 13:51:58,716 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - Total Throughput : 3383920bytes/second
+2020-11-11 13:51:58,716 [Thread Pool Worker] DEBUG cdabtesttools.Measurement.MeasurementsAnalyzer - Data Collection Division : S2A_MSIL1C_20150730T072206_N0204_R106_T39RVH_20150730T072203 S2A MSI S2MSI1C Level-1C starting at 07/30/2015 07:22:06 ending at 07/30/2015 07:22:06,S2A_MSIL1C_20150730T072206_N0204_R106_T39RVJ_20150730T072203 S2A MSI S2MSI1C Level-1C starting at 07/30/2015 07:22:06 ending at 07/30/2015 07:22:06
+2020-11-11 13:51:58,870 [1] INFO  cdabtesttools.MainClass - ********************************
+2020-11-11 13:51:58,870 [1] INFO  cdabtesttools.MainClass - *   COMPLETED TEST SCENARIOS   *
+2020-11-11 13:51:58,870 [1] INFO  cdabtesttools.MainClass - ********************************
 ```
 
-We copy the results
+... we copy the results
 
 ```console
 docker cp testsite-1:TS02Results.json testsite-1-TS02-SciHub-results.json
 ```
 
+## Run Cataloge Coverage Test Scenario
+
+In this section, we will run the Test Scenarios [TS05](Test-Scenarios-Description#ts05) on [Mundi Web Services](https://mundiwebservices.com).
+
+This Test Scenario will measure the coverage of the Target Site catalogue in comparison of the reference catalogue on [Copernicus Open Access Hub](https://scihub.copernicus.eu/)
+
+```console
+docker exec -it testsite-1 cdab-client -v -tsn=testsite-1 -tn=MUNDI TS05
+```
+
+the output of the console will show the progress of the Test Cases
+
+```console
+2020-11-11 14:01:07,770 [1] INFO  cdabtesttools.MainClass - ===============================
+2020-11-11 14:01:07,784 [1] INFO  cdabtesttools.MainClass - Validating Test Options...
+2020-11-11 14:01:07,784 [1] INFO  cdabtesttools.MainClass - [1] Loading & Checking configuration
+2020-11-11 14:01:07,909 [1] DEBUG cdabtesttools.MainClass - Configuration found in /config.yaml
+2020-11-11 14:01:07,909 [1] INFO  cdabtesttools.MainClass - [2] Configuring target MUNDI (https://mundiwebservices.com/acdc/catalog/proxy/search)
+2020-11-11 14:01:07,924 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Scan /usr/lib/cdab-client/bin for OpenSearch plugins
+2020-11-11 14:01:07,935 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Found GeoJson [GeoJson native query] in class FeatureCollectionOpenSearchEngineExtension
+2020-11-11 14:01:07,936 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Registering extension: json
+2020-11-11 14:01:07,938 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Found Atom [Atom native query] in class AtomOpenSearchEngineExtension
+2020-11-11 14:01:07,938 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Registering extension: atom
+2020-11-11 14:01:08,067 [1] DEBUG cdabtesttools.Target.TargetSiteWrapper - TARGET TYPE: DIAS
+2020-11-11 14:01:08,067 [1] INFO  cdabtesttools.MainClass - [3] Check scenarios compatibility...
+2020-11-11 14:01:08,069 [1] INFO  cdabtesttools.MainClass - 1 Test Scenarios : TS05
+2020-11-11 14:01:08,070 [1] INFO  cdabtesttools.MainClass - Test Options VALIDATED
+2020-11-11 14:01:08,070 [1] INFO  cdabtesttools.MainClass - ===============================
+2020-11-11 14:01:08,070 [1] INFO  cdabtesttools.MainClass - Setting ThreadPool Min/Max : 8/800
+2020-11-11 14:01:08,087 [1] INFO  cdabtesttools.MainClass - ********************************
+2020-11-11 14:01:08,087 [1] INFO  cdabtesttools.MainClass - *   EXECUTING TEST SCENARIOS   *
+2020-11-11 14:01:08,087 [1] INFO  cdabtesttools.MainClass - ********************************
+2020-11-11 14:01:08,087 [1] INFO  cdabtesttools.MainClass - Creating Test Cases for Test Scenario [TS05] Coverage Analysis
+2020-11-11 14:01:08,090 [1] INFO  cdabtesttools.MainClass - 3 Test Case(s) for Test Scenario [TS05]
+2020-11-11 14:01:08,090 [1] INFO  cdabtesttools.MainClass - Queuing Tasks for Test Case [TC501] Catalogue Coverage
+2020-11-11 14:01:08,091 [1] INFO  cdabtesttools.MainClass - Queuing Tasks for Test Case [TC502] Target Local Data Coverage
+2020-11-11 14:01:08,091 [1] INFO  cdabtesttools.MainClass - Queuing Tasks for Test Case [TC503] Target Local Data Offer Consistency
+2020-11-11 14:01:08,092 [Thread Pool Worker] INFO  cdabtesttools.MainClass - Tests Ignition ...
+2020-11-11 14:01:08,092 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 3
+2020-11-11 14:01:09,092 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 2
+2020-11-11 14:01:10,093 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 1
+2020-11-11 14:01:11,093 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 0
+2020-11-11 14:01:12,094 [Thread Pool Worker] INFO  cdabtesttools.MainClass - Tests FIRED !!!
+2020-11-11 14:01:12,098 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - Prepare TC501
+...
+```
+
+After some minutes, once completed...
+
+```console
+
+```
+
+... we copy the results
+
+```console
+docker cp testsite-1:TS05Results.json testsite-1-TS05-Mundi-results.json
+```
+
+## Run Cloud services Processing Test Scenario
+
+In this section, we will run the Test Scenarios [TS13](Test-Scenarios-Description#ts13) on [Mundi Web Services](https://mundiwebservices.com).
+
+This Test Scenario will measure the computing performance of a typical Earth Observation Processing Algorithm on the Target Site cloud infrastructure. Most of the load shall be done on the virtual machine started on the remote infrastructure. The local container will simply wait for the completion and compile the metrics.
+
+```console
+docker exec -it testsite-1 cdab-remote-client -v -tsn=testsite-1 -tn=MUNDI ... TS13
+```
+
+the output of the console will show the progress of the Test Cases
+
+```console
+
+```
+
+After some minutes, once completed...
+
+```console
+
+```
+
+... we copy the results
+
+```console
+docker cp testsite-1:TS13Results.json testsite-1-TS13-Mundi-results.json
+```
+
+## Stop and Clean the Test Site Container
+
+At the end of the benchmark session, when all reaults have been copied, we can stop and remove the the container.
+
+```console
+docker stop testsite-1
+docker rm testsite-1
+```
+
+> ⚠️ It is important to clean container after a benchmark session. Indeed, it contains its own image and all the data downloaded during the tests. Severall gigabytes of disk space may be used!
+
+> ⏭️ You can now [Perform an E2E User Scenario](Run-your-first-Test-Scenario)
