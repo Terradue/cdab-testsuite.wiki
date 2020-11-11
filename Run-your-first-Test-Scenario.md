@@ -11,8 +11,8 @@ We are going to run some Test Scenarios with 2 Target Sites:
 
 The Test Scenarios are run via 2 different command line tools according to the type of Test Tcenario:
 
-* [**Local Test Scenarios**](#Local-Test-Scenarios) are  locally executed and ran using **cdab-client** command line tool.
-* [**Remote Test Scenarios**](#Remote-Test-Scenarios) are remotely executed on a virtual machines within the service providers' cloud infrastructure and ran using **cdab-remote-client** command line tool.
+* [**Local Test Scenarios**](Test-Scenarios-Description#Local-Test-Scenarios) are  locally executed and ran using **cdab-client** command line tool.
+* [**Remote Test Scenarios**](Test-Scenarios-Description#Remote-Test-Scenarios) are remotely executed on a virtual machines within the service providers' cloud infrastructure and ran using **cdab-remote-client** command line tool.
 
 ## Start the Test Site Container
 
@@ -289,4 +289,4 @@ docker rm testsite-1
 
 > ⚠️ It is important to clean container after a benchmark session. Indeed, it contains its own image and all the data downloaded during the tests. Severall gigabytes of disk space may be used!
 
-> ⏭️ You can now [Perform an E2E User Scenario](Perform-an-E2E-User-Scenario.md)
+> ⏭️ You can now [Perform an End to End Use Case](Perform-an-E2E-Use-Case)
