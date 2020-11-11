@@ -30,7 +30,6 @@ TS07        | Storage Upload and Download Performance                          |
 | TS13 | Cloud services simple local data search, download and simple processing of downloaded data | TC413 |
 | TS15 | Cloud services processing of specific workflows | TC415 (→ TC416) |
 
-
 Test Scenario 15 (TS15) covers several end-to-end scenarios which are independent of each other.
 
 ## Test cases
