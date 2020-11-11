@@ -48,7 +48,8 @@ These settings regard the data access of each provider. They must be comprehensi
 
 #### `service_providers.data.catalogue` node
 
-This section has a unique node [**`sets`**](#catalogue-or-data-sets) that declares all the [Catalogue Sets](#catalogue-or-data-sets) of the Target Sites. in this section, each **set** is identified by an arbitrary key and the is additionally classified according to the **set** type:
+This section has a unique node **`sets`** that declares all the [Catalogue Sets](#catalogue-or-data-set) of the Target Sites. in this section, each **set** is identified by an arbitrary key and the is additionally classified according to the **set** type:
+
 * `type`: defines the **set** type
   * `baseline`: The catalogue collections' **set** refers to [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) defined globally in the [`data` node](#data-node). It requires the `reference_set_id` setting to set the Baseline set identifier. Those sets are used in [TC5O1](Test-Scenarios-Description#tc501), [TC5O2](Test-Scenarios-Description#tc502), [TC6O1](Test-Scenarios-Description#tc601) & [TC6O2](Test-Scenarios-Description#tc602))
   * `local`: The catalogue collections' **set** is locally managed by the Target Site and defines the *Online* data sets. Those sets are used is [TC503](Test-Scenarios-Description#tc503) to measure the Data Offer Consistency
@@ -93,12 +94,46 @@ These settings configure the processing within the cloud infrastructure of the s
 
 These settings configure storage access for the service providers. They are relevant for TS07.
 
+*TODO Explain settings*
+
 ## `data` node
 
-*TODO Explain settings*
+This global section defines the It has a unique node [**`sets`**](#catalogue-or-data-set) that declares all the [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) of the benchmark. in this section, each **set** is identified by an arbitrary key used then globally among all [`service_providers.data.catalogue` node](#service_providersdatacatalogue-node) as a reference.
 
 ## Common Configuration Nodes
 
-This section describes common configuration sections.
+This section describes common configuration node.
 
-### Catalogue or Data `sets`
+### Catalogue or Data **set**
+
+This configuration section define a **set** of data collections. It is used globally in the [`data` node](#data-node) to declare all the [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) of the benchmark and in the [`service_providers.data.catalogue` node](#service_providersdatacatalogue-node) to declare the [Target Site Sets](Catalogue-Sets#target-site-sets).
+
+> 💡 More information about the sets and their relationships in the [Catalogue Sets](Catalogue-Sets) page.
+
+Each value of the `sets` dictionary contains:
+
+* `name`: Name and label of the **set**
+* **`collections`**: this dictionary section declares all the [Data collection](#data-collection) of the **set**. Each collection is identified by an arbitrary key.
+* **`parameters`**: this array section declares all the [OpenSearch Parameters](#opensearch-parameter) common to all **collections**.
+
+#### Data **collection**
+
+Each value of the `collections` dictionary contains:
+
+* `label`: Label of the **collection** used in the benchmark reporting to label the collections metrics
+* **`parameters`**: this array section declares all the [OpenSearch Parameters](#opensearch-parameter) to build the catalogue query that defines the collection
+
+#### OpenSearch **parameter**
+
+Each **collection** in a **set** is defined by the filters used to build the catalogue query towards the Target Site. Since all target Sites do not used the same filters, the [OpenSearch](https://github.com/dewitt/opensearch/blob/master/opensearch-1-1-draft-6.md) and its extensions are used as a common standard to define those filters. The Test Suiste then maps the filters accordingly for each Target Site's data access catalogue search function.
+
+Each item of the `parameters` array contains:
+
+* `key`: unique key in the array identifying the filter
+* `full_name`: OpenSearch Fully Qualified Name of the filter in the form `{namespace}name`. The following namespaces and their filters are supported:
+  * `http://a9.com/-/spec/opensearch/1.1/`: Common [OpenSearch](https://github.com/dewitt/opensearch/blob/master/opensearch-1-1-draft-6.md) filters
+  * `http://a9.com/-/opensearch/extensions/geo/1.0/`: Geographic filters of the [OpenSearch Geo and Time Extensions](https://www.ogc.org/standards/opensearchgeo)
+  * `http://a9.com/-/opensearch/extensions/time/1.0/`: Time filters of the [OpenSearch Geo and Time Extensions](https://www.ogc.org/standards/opensearchgeo)
+  * `http://a9.com/-/opensearch/extensions/eo/1.0/`: Earth Observation filters of the [OpenSearch Extension for Earth Observation](https://www.ogc.org/standards/opensearch-eo)
+* `value`: value of the filter
+* `label`: label of the filter used in the benchmark reporting to label the metrics.
