@@ -79,7 +79,7 @@ Edit the downloaded `config.yaml` and find the `SciHub` section in `service_prov
 ...
 ```
 
-Same for `MUNDI` section. Here in addition, you must set your S3 secret and id as described in the section "Download with S3 API" in [Mundi Web Services documentation](https://mundiwebservices.com/help/documentation).
+Same for `MUNDI` section. Here in addition, you must set your S3 key ID and corresponding secret key as described in the section "Download with S3 API" in [Mundi Web Services documentation](https://mundiwebservices.com/help/documentation).
 
 ```yaml
 ...
@@ -89,8 +89,8 @@ Same for `MUNDI` section. Here in addition, you must set your S3 secret and id a
     data:
       url: https://mundiwebservices.com/acdc/catalog/proxy/search
       credentials: username:password
-      s3_secret_key: "secret"
       s3_key_id: id
+      s3_secret_key: "secret"
 ...
 ```
 
