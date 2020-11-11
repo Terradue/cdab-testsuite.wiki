@@ -29,76 +29,96 @@ Under this node, each key correspond to a configured Target Site in the benchmar
 * `max_catalogue_thread`: Maximum number of thread querying the target catalogue service in parallel.
 * `max_download_thread`: Maximum number of thread downloading the target download service in parallel.
 
-* [**`data`**](#service_providersdata-node): A node with further settings related to catalogue search and download.
-* [**`compute`**](#service_providerscompute-node): A node with further settings related to remote execution of test scenarios.
-* [**`storage`**](#service_providersdata-node): A node with further settings related to storage of user-produced data.
+* [**`data`**](#service_providersnamedata-node): A node with further settings related to catalogue search and download.
+* [**`compute`**](#service_providersnamecompute-node): A node with further settings related to remote execution of test scenarios.
+* [**`storage`**](#service_providersnamedata-node): A node with further settings related to storage of user-produced data.
 
 The following sections explain the more complex nodes more in detail.
 
-### `service_providers.data` node
+### `service_providers.<name>.data` node
 
 These settings regard the data access of each provider. They must be comprehensive and thus may be complex, especially the definition of collections. It is recommeded to use the sample configuration file and adjust only the credentials. These settings are relevant for all [Test Scenarios](Test-Scenarios-Description).
 
 * `url`: Data Access Entry Point, usually the URL to the catalogue.
 * `credentials`: Data Access Credentials, usually in the form `username:password` or `apiKey`.
-* `s3_key_id`: Data Access Object Storage key id used for download using S3 protocol
-* `s3_secret_key`: Data Access Object Storage secret key used for download using S3 protocol
+* `s3_key_id`: Data Access Object Storage key id used for download using S3 protocol.
+* `s3_secret_key`: Data Access Object Storage secret key used for download using S3 protocol.
 
-* [**`catalogue`**](#service_providersdatacatalogue-node): Data Access Catalogue configuration of the Target Site. This section defines all the catalog and collections available at the Target Site and used for the benchmark.
+* [**`catalogue`**](#service_providersnamedatacatalogue-node): Data Access Catalogue configuration of the Target Site. This section defines all the catalog and collections available at the Target Site and used for the benchmark.
 
-#### `service_providers.data.catalogue` node
+#### `service_providers.<name>.data.catalogue` node
 
 This section has a unique node **`sets`** that declares all the [Catalogue Sets](#catalogue-or-data-set) of the Target Sites. in this section, each **set** is identified by an arbitrary key and the is additionally classified according to the **set** type:
 
-* `type`: defines the **set** type
-  * `baseline`: The catalogue collections' **set** refers to [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) defined globally in the [`data` node](#data-node). It requires the `reference_set_id` setting to set the Baseline set identifier. Those sets are used in [TC5O1](Test-Scenarios-Description#tc501), [TC5O2](Test-Scenarios-Description#tc502), [TC6O1](Test-Scenarios-Description#tc601) & [TC6O2](Test-Scenarios-Description#tc602))
-  * `local`: The catalogue collections' **set** is locally managed by the Target Site and defines the *Online* data sets. Those sets are used is [TC503](Test-Scenarios-Description#tc503) to measure the Data Offer Consistency
+* `type`: defines the **set** type.
+  * `baseline`: The catalogue collections' **set** refers to [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) defined globally in the [`data` node](#data-node). It requires the `reference_set_id` setting to set the Baseline set identifier. Those sets are used in [TC5O1](Test-Scenarios-Description#tc501), [TC5O2](Test-Scenarios-Description#tc502), [TC6O1](Test-Scenarios-Description#tc601) & [TC6O2](Test-Scenarios-Description#tc602)).
+  * `local`: The catalogue collections' **set** is locally managed by the Target Site and defines the *Online* data sets. Those sets are used is [TC503](Test-Scenarios-Description#tc503) to measure the Data Offer Consistency.
 * `reference_set_id`: (Mandatory for type `baseline`) The reference set id link the current **set** with a globally defined [Common Baseline Sets](Catalogue-Sets#common-baseline-sets).
 * `reference_target_site`: The reference Target Site for the [Comparative Catalog] function of the Test Case. This is the key used to defined the Target Site in the [`service_providers` node](#service_providers-node).
 
-### `service_providers.compute` node
+### `service_providers.<name>.compute` node
 
 These settings configure the processing within the cloud infrastructure of the service providers. They are relevant for [Remote Test Scenarios](Test-Scenarios-Description#remote-test-scenarios)
 
-* **connector**: The value has to be *openstack* to which it defaults (making it optional in this case).
-* **auth_url**: Authentication access point. Obtain value from `auth_url` key in *clouds.yaml*.
-* **username**: Cloud username (same username as for access to the OpenStack dashboard).
-* **password**: Cloud password (password for user).
-* **project_id**: Project ID. Obtain value from `project_id` key in *clouds.yaml*. This setting is optional.
-* **project_name**: Project name. Obtain value from `project_name` key in *clouds.yaml*.
-* **user_domain_name**: User domain name. Obtain value from `user_domain_name` key in *clouds.yaml*.
-* **region_name**: Authentication region name. Obtain value from `region_name` key in *clouds.yaml*. This setting is optional.
-* **interface**: Interface. Obtain value from `interface` key in *clouds.yaml*.
-* **identity_api_version**: Identity API version, Obtain value from `identity_api_version` key in *clouds.yaml*.
-* **volume_api_version**: Volume API version (set value to *2* if version *3* is not supported).
-* **key_name**: Name of predefined public key for SSH connection to new virtual machine. On the OpenStack dashboard, key pairs can be created on the OpenStack dashboard and the private key can be downloaded, check under *Compute > Key Pairs*.
-* **image_name**: Name of image to be used for new virtual machine. On the OpenStack dashboard, choose from *Compute > Images*.
-* **flavor_name**: Name of flavour (hardware characteristics) for new virtual machine. On the OpenStack dashboard, check under *Compute > Instances > Launch Instance > Flavours/Flavors*. The value can also be an array, e.g. *['flavourA', 'flavourB']*
-* **network_name**: Name of network to which new virtual machine is connected. On the OpenStack dashboard, check under *Network > Networks*. This setting is optional. The value can also be an array, e.g. *['networkA', 'networkB']*
-* **security_group**: Name of security group for new virtual machine (optional; this setting might be necessary in order to permit remote access to virtual machines). On the OpenStack dashboard, check under *Network > Security groups*, if available. This setting is optional.
-* **floating_ip**: Explicitly assign floating IP (set this to *True* if public IP addresses are not assigned automatically at the creation of a virtual machine and otherwise to *False*). On the OpenStack dashboard, check under *Network > Floating IPs*, if available.
-* **floating_ip_network**: Network from which to assign floating IP. This setting is optional.
-* **private_key_file**: Location of the private key file for SSH connections to virtual machine (must correspond to public key in **key_name**).
-* **remote_user**: User on virtual machine for SSH connections.
-* **use_volume**: Create an external volume for docker image and test execution; this is useful for flavours that have very limited main disk. The size of the additional disk is 20 GB.
-* **private_key_file**: Location of the private key file for SSH connections to virtual machine (must correspond to public key in **key_name**).
-* **remote_user**: User on virtual machine for SSH connections.
-* **download_origin**: Value of the environment variable `DOWNLOAD_ORIGIN` for the Docker image execution on the virtual machine.
-* **vm_name**: Preferred name of virtual machines to be created (sequential number is appended).
-* **key_name**, **image_name**, **flavor_name**: these are mandatory for all types of providers, but differ among them, see the explanations in the individual sections.
-* **cost_monthly**: Monthly cost for VM of specified flavour (instance type or machine type, see sections below). The default is *0*. If there is more than one flavour, the value has to be an array of the same size.
-* **cost_hourly**: Hourly cost of VM of specified flavour. The default is *0*. If there is more than one flavour, the value has to be an array of the same size.
-* **currency**: Payment currency. The default is *EUR*
+* `connector`: The value has to be *openstack* to which it defaults (making it optional in this case).
+* `auth_url`: Authentication access point. Obtain value from `auth_url` key in *clouds.yaml*.
+* `username`: Cloud username (same username as for access to the OpenStack dashboard).
+* `password`: Cloud password (password for user).
+* `project_id`: Project ID. Obtain value from `project_id` key in *clouds.yaml*. This setting is optional.
+* `project_name`: Project name. Obtain value from `project_name` key in *clouds.yaml*.
+* `user_domain_name`: User domain name. Obtain value from `user_domain_name` key in *clouds.yaml*.
+* `region_name`: Authentication region name. Obtain value from `region_name` key in *clouds.yaml*. This setting is optional.
+* `interface`: Interface. Obtain value from `interface` key in *clouds.yaml*.
+* `identity_api_version`: Identity API version, Obtain value from `identity_api_version` key in *clouds.yaml*.
+* `volume_api_version`: Volume API version (set value to *2* if version *3* is not supported).
+* `key_name`: Name of predefined public key for SSH connection to new virtual machine. On the OpenStack dashboard, key pairs can be created on the OpenStack dashboard and the private key can be downloaded, check under *Compute > Key Pairs*.
+* `image_name`: Name of image to be used for new virtual machine. On the OpenStack dashboard, choose from *Compute > Images*.
+* `flavor_name`: Name of flavour (hardware characteristics) for new virtual machine. On the OpenStack dashboard, check under *Compute > Instances > Launch Instance > Flavours/Flavors*. The value can also be an array, e.g. *['flavourA', 'flavourB']*
+* `network_name`: Name of network to which new virtual machine is connected. On the OpenStack dashboard, check under *Network > Networks*. This setting is optional. The value can also be an array, e.g. *['networkA', 'networkB']*
+* `security_group`: Name of security group for new virtual machine (optional; this setting might be necessary in order to permit remote access to virtual machines). On the OpenStack dashboard, check under *Network > Security groups*, if available. This setting is optional.
+* `floating_ip`: Explicitly assign floating IP (set this to *True* if public IP addresses are not assigned automatically at the creation of a virtual machine and otherwise to *False*). On the OpenStack dashboard, check under *Network > Floating IPs*, if available.
+* `floating_ip_network`: Network from which to assign floating IP. This setting is optional.
+* `private_key_file`: Location of the private key file for SSH connections to virtual machine (must correspond to public key in `key_name`).
+* `remote_user`: User on virtual machine for SSH connections.
+* `use_volume`: Create an external volume for docker image and test execution; this is useful for flavours that have very limited main disk. The size of the additional disk is 20 GB.
+* `private_key_file`: Location of the private key file for SSH connections to virtual machine (must correspond to public key in `key_name`).
+* `remote_user`: User on virtual machine for SSH connections.
+* `download_origin`: Value of the environment variable `DOWNLOAD_ORIGIN` for the Docker image execution on the virtual machine.
+* `vm_name`: Preferred name of virtual machines to be created (sequential number is appended).
+* `key_name`, `image_name`, `flavor_name`: these are mandatory for all types of providers, but differ among them, see the explanations in the individual sections.
+* `cost_monthly`: Monthly cost for VM of specified flavour (instance type or machine type, see sections below). The default is *0*. If there is more than one flavour, the value has to be an array of the same size.
+* `cost_hourly`: Hourly cost of VM of specified flavour. The default is *0*. If there is more than one flavour, the value has to be an array of the same size.
+* `currency`: Payment currency. The default is *EUR*.
 
-### `service_providers.storage` node
+
+### `service_providers.<name>.storage` node
 
 These settings configure storage access for the service providers. They are relevant for TS07.
 
-*TODO Explain settings*
+For OpenStack-compatible storage offers, the following settings can be used (same as in the [`service_providers.<name>.storage`](#service_providersnamecompute-node) section):
+
+* `auth_url`: Authentication access point.
+* `username`: Cloud username.
+* `password`: Cloud password (password for user).
+* `project_id`: Project ID.
+* `project_name`: Project name.
+* `user_domain_name`: User domain name.
+
+For storage offers supporting the S3 protocol, instead of the the following settings have to be used:
+
+* `s3_service_url`: The service URL for S3 access.
+* `s3_key_id`:  The S3 key ID, a combination of numbers and letters.
+* `s3_secret_key`: The corresponding S3 secret key, a combination of characters.
+
+In all cases, settings for the size range of the test content can be made:
+
+* `min_upload_size`: Minimum size of generated file to upload (and subsequently download), in MB.
+* `max_upload_size`: Maximum size of generated file to upload (and subsequently download), in MB.
+
 
 ## `data` node
 
-This global section defines the It has a unique node [**`sets`**](#catalogue-or-data-set) that declares all the [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) of the benchmark. in this section, each **set** is identified by an arbitrary key used then globally among all [`service_providers.data.catalogue` node](#service_providersdatacatalogue-node) as a reference.
+This global section defines the It has a unique node [**`sets`**](#catalogue-or-data-set) that declares all the [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) of the benchmark. in this section, each **set** is identified by an arbitrary key used then globally among all [`service_providers.<name>.data.catalogue` node](#service_providersnamedatacatalogue-node) as a reference.
 
 ## Common Configuration Nodes
 
@@ -106,7 +126,7 @@ This section describes common configuration node.
 
 ### Catalogue or Data **set**
 
-This configuration section define a **set** of data collections. It is used globally in the [`data` node](#data-node) to declare all the [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) of the benchmark and in the [`service_providers.data.catalogue` node](#serviabout
+This configuration section define a **set** of data collections. It is used globally in the [`data` node](#data-node) to declare all the [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) of the benchmark and in the [`service_providers.<name>.data.catalogue` node](#serviabout
 > 💡 More information about the sets and their relationships in the [Catalogue Sets](Catalogue-Sets) page.
 
 Each value of the `sets` dictionary contains:
