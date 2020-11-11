@@ -5,11 +5,25 @@
 * 
 ## Test Site Preparation
 
-The Test Suite and the Test Scenarios are executed from a **Test Site** which can be any computer anywhere. 
+The Test Suite and the Test Scenarios are executed from a **Test Site** which can be any computer anywhere.
 
-### Using a container
+### Software requirements
 
-It is higly recommended to use the Test Suite from a container to ensure benchmark isolation.
+For running this Test Suite properly, you only need docker installed. The getting started guide on Docker has detailed instructions for setting up Docker on [Mac](https://docs.docker.com/docker-for-mac/install), [Linux](https://docs.docker.com/install/linux/docker-ce/ubuntu) and [Windows](https://docs.docker.com/docker-for-windows/install).
+
+Once you are done installing Docker, test your Docker installation by running the following:
+
+```console
+$ docker run hello-world
+
+Hello from Docker.
+This message shows that your installation appears to be working correctly.
+...
+```
+
+### Using a Test Suite container
+
+It is higly recommended to use the Test Suite from a container to ensure benchmark isolation as we do in this benchmark.
 The Test Suite is packaged and delivered as a [Docker](https://docker.com) image ready to run Test Scenarios.
 
 You can either
@@ -36,5 +50,11 @@ docker.io/esacdab/testsuite:latest
 ```
 
 In this guide, we assume using a locally packaged Test Suite so we will refer to `esacdab/testsuite:latest` as the docker image. Please substitute with your image tag.
+
+### Prepare the tool configuration (config.yaml)
+
+In this Getting Started Guide, we will use the [sample configuration file](../blob/master/src/cdab-client/config.sample.yaml) that is ready to use apart from the user credentials which have to be replaced with correct ones.
+
+
 
 > ⏭️ Next step: [Run your first Test Scenario](Run-your-first-Test-Scenario)
