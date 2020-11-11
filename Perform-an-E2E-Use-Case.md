@@ -1,6 +1,8 @@
-The benchmark performed in the previous Test Scenarios reports raw performance metrics from the different services offered by the Target Sites: Catalogue & Data Access, Cloud Computing and Storage. It is therefore not specific to any application or user type. Nevertheless, experienced users who elaborate value-added information from Copernicus data would be more interested about evaluations targeted to their specific application. In order to assess these usage-specific performances, the Test Suite implements procedure for benchmarking [five end-to-end use cases](../tree/develop/Use Cases).
+The benchmark performed in the previous Test Scenarios reports raw performance metrics from the different services offered by the Target Sites: Catalogue & Data Access, Cloud Computing and Storage. It is therefore not specific to any application or user type. Nevertheless, experienced users who elaborate value-added information from Copernicus data would be more interested about evaluations targeted to their specific application. In order to assess these usage-specific performances, the Test Suite implements procedure for benchmarking [five end-to-end use cases](../tree/develop/Use%20Cases).
 
 Those Use Cases are part of a larger End-to-End Scenario that must includes manual review procedures not covered by this Test Suite.
+
+## End-to-End User Scenario
 
 The End-To-End scenario is guided by a template scenario represented by the directed graph hereafter that describes all the major steps executed during the End-to-End scenario for a typical use case.
 
@@ -11,7 +13,7 @@ Those End-to-End aims at benchmarking Target Sites with a comprehensive service 
 
 In the guide we will perform the automatic tests (in blue) and the "application integration" of Step #2 since thay use Test Scenarios and generic procedures implemented by the Test Suite.
 
-We will perform then for the [Use Case Scenario #1](../tree/develop/Use Cases/Scenario 1 - NDVI Mapping) applicable to all End-To-End Use Cases.
+We will perform then for the [Use Case Scenario #1](../tree/develop/Use%20Cases/Scenario%201%20-%20NDVI%20Mapping) applicable to all End-To-End Use Cases.
 
 ## Prepare the Test Suite Configuration
 
