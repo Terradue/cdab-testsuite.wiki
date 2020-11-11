@@ -2,7 +2,8 @@
 
 * ▶️ [Test Site Preparation (this page)](#test-site-preparation)
 * ⏬ [Run your first Test Scenario](Run-your-first-Test-Scenario)
-* 
+  
+
 ## Test Site Preparation
 
 The Test Suite and the Test Scenarios are executed from a **Test Site** which can be any computer anywhere.
@@ -51,10 +52,45 @@ docker.io/esacdab/testsuite:latest
 
 In this guide, we assume using a locally packaged Test Suite so we will refer to `esacdab/testsuite:latest` as the docker image. Please substitute with your image tag.
 
-### Prepare the tool configuration (config.yaml)
+### Prepare the Test Suite configuration (config.yaml)
 
-In this Getting Started Guide, we will use the [sample configuration file](../blob/master/src/cdab-client/config.sample.yaml) that is ready to use apart from the user credentials which have to be replaced with correct ones.
+In this Getting Started Guide, we will copy the [sample configuration file](../blob/master/src/cdab-client/config.sample.yaml) that is ready to be used.
+The last necessary step is to set the user credentials with yours.
 
+First download the [comfig.sample.yaml](../blob/master/src/cdab-client/config.sample.yaml) to your working directory as `config.yaml`
 
+For instance, we will set the credentials for the SciHub and MUNDI DIAS.
 
-> ⏭️ Next step: [Run your first Test Scenario](Run-your-first-Test-Scenario)
+Scihub uses the username and the password that you set at the registration of the [Copernicus Open Access Hub](https://scihub.copernicus.eu/).
+
+Edit the downloaded `config.yaml` and find the `SciHub` section in `service_providers` node. Change the `username:password` string by your username and password.
+
+```yaml
+...
+  SciHub:
+    max_catalogue_thread: 1
+    max_download_thread: 2
+    data:
+      url: https://scihub.copernicus.eu/dhus
+      credentials: username:password
+...
+```
+
+Same for `MUNDI` section. Here in addition, you must set your S3 secret and id as described in the section "Download with S3 API" in [Mundi Web Services documentation](https://mundiwebservices.com/help/documentation).
+
+```yaml
+...
+   MUNDI:
+    max_catalogue_thread: 5
+    max_download_thread: 2
+    data:
+      url: https://mundiwebservices.com/acdc/catalog/proxy/search
+      credentials: username:password
+      s3_secret_key: "secret"
+      s3_key_id: id
+...
+```
+
+🎉  Your are now ready for the next step:
+
+> ⏭️ [Run your first Test Scenario](Run-your-first-Test-Scenario)
