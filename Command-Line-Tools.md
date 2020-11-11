@@ -76,8 +76,8 @@ ARGUMENTS
 **cdab-remote-client** performs the following steps:
 
 * Check the command line arguments, configuration and selected test scenarios and starts the test making sure that there is no misconfiguration.
-* The cloud environment to be used is obtained from the value of the `-sp` option which determines the service provider section in the configuration file to be used (values are taken from its [`compute`](Configure-The-Test-Suite#service_providersnamecomputecatalogue-node) subsection).
-* The target site parameters to be used are obtained from the value of the `-te` and `tc` options. Alternatively the `-ts` option is used; it determines the service provider section in the configuration file to be used (values are taken from its [`data`](Configure-The-Test-Suite#service_providersnamedatacatalogue-node) subsection).
+* The cloud environment to be used is obtained from the value of the `-sp` option which determines the service provider section in the configuration file to be used (values are taken from its [`compute`](Configure-The-Test-Suite#service_providersnamecompute-node) subsection).
+* The target site parameters to be used are obtained from the value of the `-te` and `tc` options. Alternatively the `-ts` option is used; it determines the service provider section in the configuration file to be used (values are taken from its [`data`](Configure-The-Test-Suite#service_providersnamedata-node) subsection).
 * If configured via the `floating_ip` key in the main configuration file, get the list of available floating IP addresses and make sure they are sufficient to perform all tests in parallel.
 * Delete old virtual machines no longer in use according to the `max_retention_hours` global setting.
 * Start a new thread for each requested virtual machine (`-vm` option) and do the following in parallel for each:
