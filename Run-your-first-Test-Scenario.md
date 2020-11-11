@@ -289,4 +289,4 @@ docker rm testsite-1
 
 > ⚠️ It is important to clean container after a benchmark session. Indeed, it contains its own image and all the data downloaded during the tests. Severall gigabytes of disk space may be used!
 
-> ⏭️ You can now [Perform an End to End Use Case](Perform-an-E2E-Use-Cases.md)
+> ⏭️ You can now [Perform an End to End Use Case](Perform-an-E2E-Use-Case)
