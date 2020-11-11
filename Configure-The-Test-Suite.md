@@ -5,15 +5,15 @@ The software suite contains a [sample configuration file](../blob/master/src/cda
 The following sections explain he configuration which consists of two main nodes:
 
 * [**global**](#global-node): Contains settings that apply globally, over different service providers and test scenarios.
-* [**service_providers**](#service-providers-node): Contains a node for each configured Target Site of the benchmark.
-* [**data**](#data-node): Contains the [Catalogue Baseline Sets ](Catalogue-Sets.md#Baseline-Sets) definition.
+* [**service_providers**](#service_providers-node): Contains a node for each configured Target Site of the benchmark.
+* [**data**](#data-node): Contains the [Catalogue Baseline Sets](Catalogue-Sets#baseline-sets) definition.
 
-### `global` node
+## `global` node
 
 The following settings have a general scope and apply across providers.
 
-* `reference_target_site`: Configuration key of the Target Site used as the reference for the 
-* `country_shapefile_path`: Path to the shapefile containing country borders; used for making queries for coutry coverage.
+* `reference_target_site`: Configuration key of the Target Site used as the reference in the Test Cases using [Comparative Catalogue](Catalogue-Sets#comparative-catalogue).
+* `country_shapefile_path`: Path to the shapefile containing country borders; used for building complex queries using country coverage in [TC202](Test-Scenarios-Description#tc202-complex-query-geo-time-filter) and [TC212](Test-Scenarios-Description#tc212-complex-query-from-cloud-services).
 
 The following settings are related to processing-related test scenarios and apply across providers.
 
@@ -23,30 +23,24 @@ The following settings are related to processing-related test scenarios and appl
 * `ca_certificate`: An array of optional certificates to be installed on virtual machines used for processing.
 * `max_retention_hours`: The number of hours after which previously created virtual machines are considered idle (in case they were not deleted properly during test execution, check takes place before creating a new VM on a service provider).
 
+## `service_providers` node
 
-
-### `service providers` node
-
-Under this node many different configurations for DIASes or similar providers can be attached. Each of them has a root node that should be named after the provider. Under that root node there are several keys for settings related to that provider.
+Under this node, each key correspond to a configured Target Site in the benchmark. Each section has a key node that should be identified after the Target Site. Under that key node there are several node for settings related to that provider.
 
 * `max_catalogue_thread`: Maximum number of thread querying the target catalogue service in parallel.
 * `max_download_thread`: Maximum number of thread downloading the target download service in parallel.
 
-
-* `data`: A node with further settings related to catalogue search and download (see below).
-* `compute`: A node with further settings related to remote execution of test scenarios (see below).
-* `storage`: A node with further settings related to storage of user-produced data (see below).
+* [**`data`**](#service_providersdata-node): A node with further settings related to catalogue search and download.
+* [**`compute`**](#service_providerscompute-node): A node with further settings related to remote execution of test scenarios.
+* [**`storage`**](#service_providersdata-node): A node with further settings related to storage of user-produced data.
 
 The following sections explain the more complex nodes more in detail.
 
+### `service_providers.data` node
 
-#### `data` node
+These settings regard the data offering of each provider. They must be comprehensive and thus may be complex, especially the definition of collections. It is recommeded to use the sample configuration file and adjust only the credentials. These settings are relevant for [TS01](Test-Scenarios-Description#ts01).
 
-These settings regard the data offering of each provider. They can be complicated, especially the definition of collections. It is recommeded to use sample configuration file the and adjust only the credentials. These settings are relevant for all scenarios that perform searches or downlooads.
-
-TODO Explain settings
-
-#### `compute` node
+### `service_providers.compute` node
 
 These settings configure the processing within the cloud infrastructure of the service providers. They are relevant for TS11, TS12, TS13 and TS15.
 
@@ -80,8 +74,7 @@ These settings configure the processing within the cloud infrastructure of the s
 * **cost_hourly**: Hourly cost of VM of specified flavour. The default is *0*. If there is more than one flavour, the value has to be an array of the same size.
 * **currency**: Payment currency. The default is *EUR*
 
-
-#### `storage` node
+### `service_providers.storage` node
 
 These settings configure storage access for the service providers. They are relevant for TS07.
 
