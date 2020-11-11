@@ -1,4 +1,4 @@
-The command line tools are the main executors of the [Test Scenarios](Test-Scenarios-Description.md). They are used according to the type of Test Scenario performed
+The command line tools are the main executors of the [Test Scenarios](Test-Scenarios-Description). They are used according to the type of Test Scenario performed
 
 * [**Local Test Scenarios**](Test-Scenarios-Description#Local-Test-Scenarios) are  locally executed measuring metrics of the various functions from the local Test Site towards the Target Site. They are run using [**cdab-client**](#cdab-client) CLI.
 * [**Remote Test Scenarios**](Test-Scenarios-Description#Remote-Test-Scenarios) are remotely executed on a virtual machines within the service providers' cloud infrastructure (when available) measuring metrics of the various functions directy within the Target Site. They are run using [**cdab-remote-client**](#cdab-remote-client) CLI.
@@ -37,7 +37,7 @@ Options:
 * Check the command line arguments, configuration and selected test scenarios and starts the test making sure that there is no misconfiguration.
 * Prepare each Test Cases in a separate thread of the selected Test Scenario and chain them accordingly
 * Fire the Test Cases!
-* When all threads have completed, aggregate the metrics of each Test Case above and produce a `TSXXResults.json` [Result File](Test-Results-Description.md) containing the benchmark result of the executed Test Scenario and an updated `junit.xml`.
+* When all threads have completed, aggregate the metrics of each Test Case above and produce a `TSXXResults.json` [result file](Test-Results-Description) containing the benchmark result of the executed Test Scenario and an updated `junit.xml`.
 
 ## cdab-remote-client
 
@@ -93,5 +93,5 @@ ARGUMENTS
   * If configured via the `use_volume` key, detach the volume from the virtual machine and delete it (using the `openstack server remove volume` and `openstack volume delete` commands or equivalents for other providers if applicable).
   * Delete the virtual machine (using the `openstack server delete` command or an equivalent for other providers).
 
-* When all threads have completed, calculate the metrics described above and produce a `TSXXResults.json` file containing the information about the executed test scenario and an updated `junit.xml`.
+* When all threads have completed, calculate the metrics described above and produce a `TSXXResults.json` [result file](Test-Results-Description) containing the information about the executed test scenario and an updated `junit.xml`.
 
