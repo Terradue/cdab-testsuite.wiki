@@ -12,7 +12,6 @@ The following sections explain he configuration which consists of two main nodes
 
 The following settings have a general scope and apply across providers.
 
-* `reference_target_site`: Configuration key of the Target Site used as the reference in the Test Cases using [Comparative Catalogue](Catalogue-Sets#comparative-catalogue).
 * `country_shapefile_path`: Path to the shapefile containing country borders; used for building complex queries using country coverage in [TC202](Test-Scenarios-Description#tc202-complex-query-geo-time-filter) and [TC212](Test-Scenarios-Description#tc212-complex-query-from-cloud-services).
 
 The following settings are related to processing-related test scenarios and apply across providers.
@@ -38,11 +37,27 @@ The following sections explain the more complex nodes more in detail.
 
 ### `service_providers.data` node
 
-These settings regard the data offering of each provider. They must be comprehensive and thus may be complex, especially the definition of collections. It is recommeded to use the sample configuration file and adjust only the credentials. These settings are relevant for [TS01](Test-Scenarios-Description#ts01).
+These settings regard the data access of each provider. They must be comprehensive and thus may be complex, especially the definition of collections. It is recommeded to use the sample configuration file and adjust only the credentials. These settings are relevant for all [Test Scenarios](Test-Scenarios-Description).
+
+* `url`: Data Access Entry Point, usually the URL to the catalogue.
+* `credentials`: Data Access Credentials, usually in the form `username:password` or `apiKey`.
+* `s3_key_id`: Data Access Object Storage key id used for download using S3 protocol
+* `s3_secret_key`: Data Access Object Storage secret key used for download using S3 protocol
+
+* [**`catalogue`**](#service_providersdatacatalogue-node): Data Access Catalogue configuration of the Target Site. This section defines all the catalog and collections available at the Target Site and used for the benchmark.
+
+#### `service_providers.data.catalogue` node
+
+This section has a unique node [**`sets`**](#catalogue-or-data-sets) that declares all the [Catalogue Sets](#catalogue-or-data-sets) of the Target Sites. in this section, each **set** is identified by an arbitrary key and the is additionally classified according to the **set** type:
+* `type`: defines the **set** type
+  * `baseline`: The catalogue collections' **set** refers to [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) defined globally in the [`data` node](#data-node). It requires the `reference_set_id` setting to set the Baseline set identifier. Those sets are used in [TC5O1](Test-Scenarios-Description#tc501), [TC5O2](Test-Scenarios-Description#tc502), [TC6O1](Test-Scenarios-Description#tc601) & [TC6O2](Test-Scenarios-Description#tc602))
+  * `local`: The catalogue collections' **set** is locally managed by the Target Site and defines the *Online* data sets. Those sets are used is [TC503](Test-Scenarios-Description#tc503) to measure the Data Offer Consistency
+* `reference_set_id`: (Mandatory for type `baseline`) The reference set id link the current **set** with a globally defined [Common Baseline Sets](Catalogue-Sets#common-baseline-sets).
+* `reference_target_site`: The reference Target Site for the [Comparative Catalog] function of the Test Case. This is the key used to defined the Target Site in the [`service_providers` node](#service_providers-node).
 
 ### `service_providers.compute` node
 
-These settings configure the processing within the cloud infrastructure of the service providers. They are relevant for TS11, TS12, TS13 and TS15.
+These settings configure the processing within the cloud infrastructure of the service providers. They are relevant for [Remote Test Scenarios](Test-Scenarios-Description#remote-test-scenarios)
 
 * **connector**: The value has to be *openstack* to which it defaults (making it optional in this case).
 * **auth_url**: Authentication access point. Obtain value from `auth_url` key in *clouds.yaml*.
@@ -78,4 +93,12 @@ These settings configure the processing within the cloud infrastructure of the s
 
 These settings configure storage access for the service providers. They are relevant for TS07.
 
-TODO Explain settings
+## `data` node
+
+*TODO Explain settings*
+
+## Common Configuration Nodes
+
+This section describes common configuration sections.
+
+### Catalogue or Data `sets`
