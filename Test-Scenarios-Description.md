@@ -32,7 +32,7 @@ Scenario ID | Title                                                            |
 
 Test Scenario 15 (TS15) covers several end-to-end scenarios which are independent of each other.
 
-## Test cases
+## Test Cases
 
 The following sections give a short overview about the simple test cases and how they can be configured and run.
 

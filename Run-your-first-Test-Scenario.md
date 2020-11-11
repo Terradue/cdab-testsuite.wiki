@@ -42,7 +42,7 @@ docker cp config.yaml testsite-1:config.yaml
 In this first benchmark, we will run the 2 first Test Scenarios [TS01](Test-Scenarios-Description#ts01) and [TS02](Test-Scenarios-Description#ts02) on [Copernicus Open Access Hub](https://scihub.copernicus.eu/).
 
 ```console
-docker exec -it testsite-1 cdab-client -v -tsn=testsite-1 -tn=ApiHub TS01
+docker exec -it testsite-1 cdab-client -v -tsn=testsite-1 -tn=SciHub TS01
 ```
 
 The Test will begin and wuickly you console will output something similar to
@@ -52,7 +52,7 @@ The Test will begin and wuickly you console will output something similar to
 2020-11-11 13:22:04,658 [1] INFO  cdabtesttools.MainClass - Validating Test Options...
 2020-11-11 13:22:04,658 [1] INFO  cdabtesttools.MainClass - [1] Loading & Checking configuration
 2020-11-11 13:22:04,777 [1] DEBUG cdabtesttools.MainClass - Configuration found in /config.yaml
-2020-11-11 13:22:04,778 [1] INFO  cdabtesttools.MainClass - [2] Configuring target ApiHub (https://scihub.copernicus.eu/apihub)
+2020-11-11 13:22:04,778 [1] INFO  cdabtesttools.MainClass - [2] Configuring target SciHub (https://scihub.copernicus.eu/dhus)
 2020-11-11 13:22:04,791 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Scan /usr/lib/cdab-client/bin for OpenSearch plugins
 2020-11-11 13:22:04,801 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Found GeoJson [GeoJson native query] in class FeatureCollectionOpenSearchEngineExtension
 2020-11-11 13:22:04,801 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Registering extension: json
@@ -80,8 +80,8 @@ The Test will begin and wuickly you console will output something similar to
 2020-11-11 13:22:10,674 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 0
 2020-11-11 13:22:11,674 [Thread Pool Worker] INFO  cdabtesttools.MainClass - Tests FIRED !!!
 2020-11-11 13:22:11,675 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - Prepare TC101
-2020-11-11 13:22:11,725 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - > HTTP HEAD https://scihub.copernicus.eu/apihub ...
-2020-11-11 13:22:11,725 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - > HTTP HEAD https://scihub.copernicus.eu/apihub ...
+2020-11-11 13:22:11,725 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - > HTTP HEAD https://scihub.copernicus.eu/dhus ...
+2020-11-11 13:22:11,725 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - > HTTP HEAD https://scihub.copernicus.eu/dhus ...
 2020-11-11 13:22:11,762 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - Connected to scihub.copernicus.eu
 2020-11-11 13:22:11,762 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - Connected to scihub.copernicus.eu
 2020-11-11 13:22:12,636 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - Reply from scihub.copernicus.eu
@@ -99,3 +99,78 @@ The Test will begin and wuickly you console will output something similar to
 2020-11-11 13:22:13,088 [Thread Pool Worker] DEBUG Terradue.OpenSearch.DataHub.DHuS.DataHubWrapperSettings - DHUS OpenSearch API identified
 ...
 ```
+
+Test Scenario [TS01](Test-Scenarios-Description#ts01) should be executed quite quickly and once completed, you should see the last lines like this:
+
+```console
+
+```
+
+We will now copy the benchmark results of this Test Scenario run.
+
+```console
+docker cp testsite-1:TS01Results.json testsite-1-TS01-SciHub-results.json
+```
+
+The file contains all the metrics for each [Test Case](Test-Scenarios-Description#test-cases) measured during the benchmark.
+
+> 💡 The Test Results document produced by the tools are described in the[Test Results Description](Test-Results-Description) page.
+
+Let's now start the second Test Scenario [TS02](Test-Scenarios-Description#ts02)
+
+```console
+docker exec -it testsite-1 cdab-client -v -tsn=testsite-1 -tn=SciHub TS02
+```
+
+Again the output of the console will show the progress of the Test Case
+
+```console
+2020-11-11 13:41:03,540 [1] INFO  cdabtesttools.MainClass - ===============================
+2020-11-11 13:41:03,554 [1] INFO  cdabtesttools.MainClass - Validating Test Options...
+2020-11-11 13:41:03,554 [1] INFO  cdabtesttools.MainClass - [1] Loading & Checking configuration
+2020-11-11 13:41:03,683 [1] DEBUG cdabtesttools.MainClass - Configuration found in /config.yaml
+2020-11-11 13:41:03,683 [1] INFO  cdabtesttools.MainClass - [2] Configuring target SciHub (https://scihub.copernicus.eu/dhus)
+2020-11-11 13:41:03,697 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Scan /usr/lib/cdab-client/bin for OpenSearch plugins
+2020-11-11 13:41:03,706 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Found GeoJson [GeoJson native query] in class FeatureCollectionOpenSearchEngineExtension
+2020-11-11 13:41:03,707 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Registering extension: json
+2020-11-11 13:41:03,709 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Found Atom [Atom native query] in class AtomOpenSearchEngineExtension
+2020-11-11 13:41:03,709 [1] DEBUG Terradue.OpenSearch.Engine.OpenSearchEngine - Registering extension: atom
+2020-11-11 13:41:03,845 [1] DEBUG Terradue.OpenSearch.DataHub.DHuS.DataHubWrapperSettings - DHUS OpenSearch API identified
+2020-11-11 13:41:03,848 [1] DEBUG cdabtesttools.Target.TargetSiteWrapper - TARGET TYPE: DATAHUB
+2020-11-11 13:41:03,848 [1] INFO  cdabtesttools.MainClass - [3] Check scenarios compatibility...
+2020-11-11 13:41:03,850 [1] INFO  cdabtesttools.MainClass - 1 Test Scenarios : TS02
+2020-11-11 13:41:03,850 [1] INFO  cdabtesttools.MainClass - Test Options VALIDATED
+2020-11-11 13:41:03,850 [1] INFO  cdabtesttools.MainClass - ===============================
+2020-11-11 13:41:03,851 [1] INFO  cdabtesttools.MainClass - Setting ThreadPool Min/Max : 8/800
+2020-11-11 13:41:03,869 [1] INFO  cdabtesttools.MainClass - ********************************
+2020-11-11 13:41:03,869 [1] INFO  cdabtesttools.MainClass - *   EXECUTING TEST SCENARIOS   *
+2020-11-11 13:41:03,869 [1] INFO  cdabtesttools.MainClass - ********************************
+2020-11-11 13:41:03,870 [1] INFO  cdabtesttools.MainClass - Creating Test Cases for Test Scenario [TS02] Complex data search and bulk download
+2020-11-11 13:41:06,669 [1] INFO  cdabtesttools.MainClass - 2 Test Case(s) for Test Scenario [TS02]
+2020-11-11 13:41:06,669 [1] INFO  cdabtesttools.MainClass - Queuing Tasks for Test Case [TC202] Complex Query
+2020-11-11 13:41:06,670 [1] INFO  cdabtesttools.MainClass - Queuing Tasks for Test Case [TC302] Multiple Remote Download
+2020-11-11 13:41:06,670 [Thread Pool Worker] INFO  cdabtesttools.MainClass - Tests Ignition ...
+2020-11-11 13:41:06,670 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 3
+2020-11-11 13:41:07,670 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 2
+2020-11-11 13:41:08,671 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 1
+2020-11-11 13:41:09,671 [Thread Pool Worker] INFO  cdabtesttools.MainClass - 0
+2020-11-11 13:41:10,671 [Thread Pool Worker] INFO  cdabtesttools.MainClass - Tests FIRED !!!
+2020-11-11 13:42:06,514 [Thread Pool Worker] DEBUG Terradue.OpenSearch.DataHub.DHuS.DataHubWrapperSettings - DHUS OpenSearch API identified
+2020-11-11 13:42:06,516 [Thread Pool Worker] DEBUG cdabtesttools.MainClass - [1] > Query Complex-Random-0 Sentinel-2 S2MSI1C intersecting Switzerland...
+2020-11-11 13:42:06,993 [Thread Pool Worker] DEBUG Terradue.OpenSearch.DataHub.DHuS.DHuSOpenSearchClient - COMMAND URL : https://scihub.copernicus.eu:443/dhus/search?rows=20&q=footprint%3a%22Intersects(POLYGON+((6.2+46.4%2c+7+47.5%2c+8.5+47.8%2c+10.5+46.9%2c+9+45.8%2c+8.5+46.5%2c+7.9+45.9%2c+6.2+46.4)))%22+AND+producttype%3aS2MSI1C+AND+platformname%3aSentinel-2
+2020-11-11 13:42:06,993 [Thread Pool Worker] DEBUG Terradue.OpenSearch.DataHub.DHuS.DHuSOpenSearchClient - Querying (try = 3)...
+...
+```
+
+Once completed
+
+```console
+
+```
+
+We copy the results
+
+```console
+docker cp testsite-1:TS02Results.json testsite-1-TS02-SciHub-results.json
+```
+
