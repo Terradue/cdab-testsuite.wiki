@@ -58,7 +58,9 @@ This section has a unique node **`sets`** that declares all the [Catalogue Sets]
 
 ### `service_providers.<name>.compute` node
 
-These settings configure the processing within the cloud infrastructure of the service providers. They are relevant for [Remote Test Scenarios](Test-Scenarios-Description#remote-test-scenarios)
+These settings configure the processing within the cloud infrastructure of the service providers. They are relevant for [Remote Test Scenarios](Test-Scenarios-Description#remote-test-scenarios).
+
+The **cdab-remote-client** uses OpenStack which all DIAS providers support. Most of the values for the various keys can be obtained from the OpenStack dashboard of the cloud environment in question (by inspecting the file *clouds.yaml* that can be downloaded under *API Access > Download OpenStack RC File > OpenStack clouds.yaml File*), others have to be set with knowledge of concrete items that are configured on the cloud environment in question.
 
 * `connector`: The value has to be *openstack* to which it defaults (making it optional in this case).
 * `auth_url`: Authentication access point. Obtain value from `auth_url` key in *clouds.yaml*.
@@ -83,9 +85,7 @@ These settings configure the processing within the cloud infrastructure of the s
 * `use_volume`: Create an external volume for docker image and test execution; this is useful for flavours that have very limited main disk. The size of the additional disk is 20 GB.
 * `private_key_file`: Location of the private key file for SSH connections to virtual machine (must correspond to public key in `key_name`).
 * `remote_user`: User on virtual machine for SSH connections.
-* `download_origin`: Value of the environment variable `DOWNLOAD_ORIGIN` for the Docker image execution on the virtual machine.
 * `vm_name`: Preferred name of virtual machines to be created (sequential number is appended).
-* `key_name`, `image_name`, `flavor_name`: these are mandatory for all types of providers, but differ among them, see the explanations in the individual sections.
 * `cost_monthly`: Monthly cost for VM of specified flavour (instance type or machine type, see sections below). The default is *0*. If there is more than one flavour, the value has to be an array of the same size.
 * `cost_hourly`: Hourly cost of VM of specified flavour. The default is *0*. If there is more than one flavour, the value has to be an array of the same size.
 * `currency`: Payment currency. The default is *EUR*.
@@ -104,11 +104,12 @@ For OpenStack-compatible storage offers, the following settings can be used (sam
 * `project_name`: Project name.
 * `user_domain_name`: User domain name.
 
-For storage offers supporting the S3 protocol, instead of the the following settings have to be used:
+For storage offers supporting the S3 protocol, the following settings have to be used instead:
 
 * `s3_service_url`: The service URL for S3 access.
-* `s3_key_id`:  The S3 key ID, a combination of numbers and letters.
-* `s3_secret_key`: The corresponding S3 secret key, a combination of characters.
+* `s3_key_id`:  The S3 key ID, a combination of numbers and letters, usually 20 characters long.
+* `s3_secret_key`: The corresponding S3 secret key, another string consisting of numbers, letters and slashes, usually 40 characters long.
+
 
 In all cases, settings for the size range of the test content can be made:
 
