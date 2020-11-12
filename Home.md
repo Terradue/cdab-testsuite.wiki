@@ -79,7 +79,7 @@ Edit the downloaded `config.yaml` and find the `SciHub` section in `service_prov
 ...
 ```
 
-Same for `MUNDI` section. Here in addition, you must set your S3 key ID and corresponding secret key as described in the section "Download with S3 API" in [Mundi Web Services documentation](https://mundiwebservices.com/help/documentation).
+Do the same for the `MUNDI` section. Here in addition, you must set your S3 key ID and the corresponding secret key as described in the section "Download with S3 API" in [Mundi Web Services documentation](https://mundiwebservices.com/help/documentation). Furthermore you must edit the cloud access and account settings for the processing-related scenarios.
 
 ```yaml
 ...
@@ -91,7 +91,15 @@ Same for `MUNDI` section. Here in addition, you must set your S3 key ID and corr
       credentials: username:password
       s3_key_id: id
       s3_secret_key: "secret"
-...
+      ...
+    compute:
+      auth_url: https://iam.eu-de.otc.t-systems.com:443/v3
+      username: "cloud-username"
+      password: "cloud-password"
+      project_name: "project-name"
+      user_domain_name: "user-domain-name"
+      ...
+      
 ```
 
 🎉  Your are now ready for the next step:
