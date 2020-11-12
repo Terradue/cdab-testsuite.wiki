@@ -288,28 +288,28 @@ The output of the console will show the progress of the Test Cases:
 2020-11-06T15:33:48.464360Z [DEBUG] Command: openstack server add floating\ ip --os-auth-url https://iam.eu-de.otc.t-systems.com:443/v3 ... 506586c1-64f5-406b-8033-4673e22b6bb6 80.158.58.122
 2020-11-06T15:33:53.511692Z [INFO]  IP address 80.158.58.122 assigned explicitly
 2020-11-06T15:33:53.511854Z [INFO]  Awaiting SSH availability ...
-2020-11-06T15:33:53.512372Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "ls"
+2020-11-06T15:33:53.512372Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "ls"
 ...
 2020-11-06T15:34:44.568503Z [INFO]  Virtual machine available
 ...
 2020-11-06T15:35:08.762503Z [INFO]  Installing and starting docker ...
-2020-11-06T15:35:08.762794Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "sudo yum install -y yum-utils device-mapper-persistent-data lvm2"
-2020-11-06T15:35:12.930048Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo"
-2020-11-06T15:35:14.201981Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "sudo yum install docker-ce docker-ce-cli containerd.io -y"
-2020-11-06T15:35:55.694565Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "sudo systemctl start docker"
+2020-11-06T15:35:08.762794Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "sudo yum install -y yum-utils device-mapper-persistent-data lvm2"
+2020-11-06T15:35:12.930048Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo"
+2020-11-06T15:35:14.201981Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "sudo yum install docker-ce docker-ce-cli containerd.io -y"
+2020-11-06T15:35:55.694565Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "sudo systemctl start docker"
 ...
-2020-11-06T15:36:06.749615Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "sudo usermod -a -G docker $USER"
+2020-11-06T15:36:06.749615Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "sudo usermod -a -G docker $USER"
 2020-11-06T15:36:07.664600Z [INFO]  Docker service started
-2020-11-06T15:36:07.665044Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "mkdir .docker"
-2020-11-06T15:36:08.546214Z [DEBUG] Command: scp -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null docker-config.json linux@80.158.58.122:.docker/config.json
+2020-11-06T15:36:07.665044Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "mkdir .docker"
+2020-11-06T15:36:08.546214Z [DEBUG] Command: scp -i cdab-key-mundi.pem ... docker-config.json linux@80.158.58.122:.docker/config.json
 2020-11-06T15:36:09.552809Z [INFO]  Installing docker image for test ...
-2020-11-06T15:36:09.553309Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "docker pull esacdab/geohazards-tep/ewf-s3-olci-composites:0.41"
+2020-11-06T15:36:09.553309Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "docker pull esacdab/geohazards-tep/ewf-s3-olci-composites:0.41"
 2020-11-06T15:51:17.480898Z [INFO]  Docker image installed
-2020-11-06T15:51:19.364119Z [DEBUG] Command: scp -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null config-mundi.yaml linux@80.158.58.122:config.yaml
-2020-11-06T15:51:20.460051Z [DEBUG] Command: scp -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ts-scripts/s3-olci-composites.py linux@80.158.58.122:./s3-olci-composites.py
+2020-11-06T15:51:19.364119Z [DEBUG] Command: scp -i cdab-key-mundi.pem ... config-mundi.yaml linux@80.158.58.122:config.yaml
+2020-11-06T15:51:20.460051Z [DEBUG] Command: scp -i cdab-key-mundi.pem ... ts-scripts/s3-olci-composites.py linux@80.158.58.122:./s3-olci-composites.py
 2020-11-06T15:51:21.539316Z [INFO]  Running processing test scenario TS13 ...
-2020-11-06T15:51:21.539754Z [DEBUG] Command: scp -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ts-scripts/TS13-remote.sh linux@80.158.58.122:TS13-remote.sh
-2020-11-06T15:51:22.558491Z [DEBUG] Command: ssh -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122 "sh TS13-remote.sh . \"esacdab/geohazards-tep/ewf-s3-olci-composites:0.41\" MUNDI MUNDI ..."
+2020-11-06T15:51:21.539754Z [DEBUG] Command: scp -i cdab-key-mundi.pem ... ts-scripts/TS13-remote.sh linux@80.158.58.122:TS13-remote.sh
+2020-11-06T15:51:22.558491Z [DEBUG] Command: ssh -i cdab-key-mundi.pem ... linux@80.158.58.122 "sh TS13-remote.sh . \"esacdab/geohazards-tep/ewf-s3-olci-composites:0.41\" MUNDI MUNDI ..."
 
 
 ```
@@ -318,10 +318,10 @@ This processing may take some time, due to the large size of the docker image it
 
 ```console
 2020-11-06T16:04:04.919408Z [INFO]  Test completed
-2020-11-06T16:04:04.921933Z [DEBUG] Command: scp -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122:/mnt/cdab-volume/test/TS13Results.json TestResult-remote-48ca4482.json 
-2020-11-06T16:04:05.947749Z [DEBUG] Command: scp -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122:/mnt/cdab-volume/test/junit.xml junit-remote--48ca4482.xml 
-2020-11-06T16:04:06.920356Z [DEBUG] Command: scp -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122:/mnt/cdab-volume/test/cdab.stdout cdab-48ca4482.stdout 
-2020-11-06T16:04:07.897211Z [DEBUG] Command: scp -i cdab-key-mundi.pem -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null linux@80.158.58.122:/mnt/cdab-volume/test/cdab.stderr cdab-48ca4482.stderr 
+2020-11-06T16:04:04.921933Z [DEBUG] Command: scp -i cdab-key-mundi.pem ... linux@80.158.58.122:/mnt/cdab-volume/test/TS13Results.json TestResult-remote-48ca4482.json 
+2020-11-06T16:04:05.947749Z [DEBUG] Command: scp -i cdab-key-mundi.pem ... linux@80.158.58.122:/mnt/cdab-volume/test/junit.xml junit-remote--48ca4482.xml 
+2020-11-06T16:04:06.920356Z [DEBUG] Command: scp -i cdab-key-mundi.pem ... linux@80.158.58.122:/mnt/cdab-volume/test/cdab.stdout cdab-48ca4482.stdout 
+2020-11-06T16:04:07.897211Z [DEBUG] Command: scp -i cdab-key-mundi.pem ... linux@80.158.58.122:/mnt/cdab-volume/test/cdab.stderr cdab-48ca4482.stderr 
 2020-11-06T16:04:08.888813Z [INFO]  Test result files received
 2020-11-06T16:04:08.888995Z [INFO]  stdout and stderr from cdab-client execution on virtual machine below
 2020-11-06T16:04:08.889055Z [INFO]  --------------------------------
