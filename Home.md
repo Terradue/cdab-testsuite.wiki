@@ -58,7 +58,7 @@ In this guide, we assume using a locally packaged Test Suite so we will refer to
 In this Getting Started Guide, we will copy the [sample configuration file](../blob/master/src/cdab-client/config.sample.yaml) that is ready to be used.
 The only necessary step is to set the credentials with yours.
 
-> 💡 A detailed description of all the configuration elements are available in the [Configure the Test Suite](Configure-The-Test-Suite.md) page.
+> 💡 A detailed description of all the configuration elements are available in the [Configure the Test Suite](Configure-The-Test-Suite) page.
 
 First download the [config.sample.yaml](../blob/master/src/cdab-client/config.sample.yaml) to your working directory as `config.yaml`
 
