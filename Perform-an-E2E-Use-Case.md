@@ -21,7 +21,7 @@ We will tailor the Test Suite configuration file `config.yaml` in order to meet 
 
 For the purpose of this guide, a Use Case sample config with the data collection has been prepared. Download the [`config.yaml`](../blob/develop/Use%20Cases/Scenario%201%20-%20NDVI%20Mapping/config.sample.yaml) to your working directory. It only contains collection defintion for the `Sentinel-2 L1C` datasets.
 
-Edit the `config.yaml` to set properly the credentials for the Target Sites you want to benchmark. All configuration details are available in the [Configure the Test Suite](Configure-The-Test-Suite.md) page.
+Edit the `config.yaml` to set properly the credentials for the Target Sites you want to benchmark. All configuration details are available in the [Configure the Test Suite](Configure-The-Test-Suite) page.
 
 ## Start the Test Site Container
 

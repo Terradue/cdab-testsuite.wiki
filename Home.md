@@ -30,7 +30,7 @@ The Test Suite is packaged and delivered as a [Docker](https://docker.com) image
 
 You can either
 
-👷‍♀️ [Build and deploy your own Test Suite ](Building-Test-Suite)
+👷‍♀️ [Build and deploy your own Test Suite ](Building-The-Test-Suite)
 
 or
 

@@ -54,7 +54,7 @@ This section has a unique node **`sets`** that declares all the [Catalogue Sets]
   * `baseline`: The catalogue collections' **set** refers to [Common Baseline Sets](Catalogue-Sets#common-baseline-sets) defined globally in the [`data` node](#data-node). It requires the `reference_set_id` setting to set the Baseline set identifier. Those sets are used in [TC5O1](Test-Scenarios-Description#tc501), [TC5O2](Test-Scenarios-Description#tc502), [TC6O1](Test-Scenarios-Description#tc601) & [TC6O2](Test-Scenarios-Description#tc602)).
   * `local`: The catalogue collections' **set** is locally managed by the Target Site and defines the *Online* data sets. Those sets are used is [TC503](Test-Scenarios-Description#tc503) to measure the Data Offer Consistency.
 * `reference_set_id`: (Mandatory for type `baseline`) The reference set id link the current **set** with a globally defined [Common Baseline Sets](Catalogue-Sets#common-baseline-sets).
-* `reference_target_site`: The reference Target Site for the [Comparative Catalog] function of the Test Case. This is the key used to defined the Target Site in the [`service_providers` node](#service_providers-node).
+* `reference_target_site`: The reference Target Site for the [Comparative Catalog Function](Catalogue-Sets#comparative-catalogues-function) of the Test Case. This is the key used to defined the Target Site in the [`service_providers` node](#service_providers-node).
 
 ### `service_providers.<name>.compute` node
 
