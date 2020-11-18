@@ -248,10 +248,10 @@ The obtained metrics include the data throughput, i.e. download speed.
 
 ### Catalogue Filters Randomization ([TS01](#ts01) & [TS02](#ts02))
 
-In the Test Scenarios [TS01](#ts01) and [TS02](#ts02), the test cases [TC201](#tc201) and [TC02](#tc202) perform a set of typical queries on the catalogue API of the target sites.
+In the Test Scenarios [TS01](#ts01) and [TS02](#ts02), the test cases [TC201](#tc201) and [TC202](#tc202) perform a set of typical queries on the catalogue API of the target sites.
 During the preparation phase of each test case, a function generates randomly those typical queries using the Mission Configuration Dictionary. It performs the following pseudo-algorithm:
 
-1. picks up **randomly** a mission defined in the [Target Site Sets](Catalogue-Sets#Target-Site-Sets)
+1. picks up **randomly** a mission defined in the [Target Site Baseline Sets](Catalogue-Sets#Target-Site-Baseline-Sets)
 2. select **randomly** a collection in the previously selected sets
 3. select **randomly** some filters applicable to the collection in the Mission Configuration Dictionary
 4. for each selected filters, generate **randomly** a filter value according to the ranges or options defined in the dictionary (and in the World Borders Dataset for the complex)
