@@ -261,6 +261,10 @@ docker cp testsite-1:TS05Results.json testsite-1-TS05-Mundi-results.json
 
 In this section, we will run the Test Scenarios [TS13](Test-Scenarios-Description#ts13) on [Mundi Web Services](https://mundiwebservices.com).
 
+You have to configure the config.yaml file and set the values in the [`compute`](#service_providersnamecompute-node) section. They regard cloud authentication and VM parameters.
+Make sure the private key file (`private_key_file` setting) for SSH connections is in the correct location.
+Make also sure the docker authentication file is configured correctly under the `global` section. This is necessary for downloading the docker image used for the processing.
+
 This Test Scenario will measure the computing performance of a typical Earth Observation Processing Algorithm on the Target Site cloud infrastructure. Most of the load shall be done on the virtual machine started on the remote infrastructure. The local container will simply wait for the completion and compile the metrics.
 
 ```console
