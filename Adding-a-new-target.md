@@ -87,9 +87,9 @@ There are two main types of data sources (or catalogues):
 
 To make this case work, adjust three files in the [SampleTarget folder](../blob/master/src/cdab-client/SampleTarget/):
 
-* In [SampleRealOpenSearchRequest](../blob/master/src/cdab-client/SampleTarget/SampleRealOpenSearchRequest.cs), adjust the `GetResponse` method.
-* In [SampleRealOpenSearchable](../blob/master/src/cdab-client/SampleTarget/SampleRealOpenSearchable.cs), adjust the `GetOpenSearchParameters` and `Create` methods.
-* In [SampleWrapper](../blob/master/src/cdab-client/SampleTarget/SampleWrapper.cs), adjust the various members described above according to the offers of the target site and the test scenarios to be implemented. Make sure to return a `SampleRealOpenSearchable` instance in `CreateOpenSearchable`.
+* In [SampleOpenSearchRequest](../blob/master/src/cdab-client/SampleTarget/SampleOpenSearchRequest.cs), adjust the `GetResponse` method.
+* In [SampleOpenSearchable](../blob/master/src/cdab-client/SampleTarget/SampleOpenSearchable.cs), adjust the `GetOpenSearchParameters` and `Create` methods.
+* In [SampleWrapper](../blob/master/src/cdab-client/SampleTarget/SampleWrapper.cs), adjust the various members described above according to the offers of the target site and the test scenarios to be implemented. Make sure to return a `SampleOpenSearchable` instance in `CreateOpenSearchable`.
 
 There are comments in the code helping to identify the crucial sections.
 
@@ -98,9 +98,9 @@ There are comments in the code helping to identify the crucial sections.
 
 The work to be done is fundamentally the same as in the OpenSearch case. Adjust three files in the [SampleTarget folder](../blob/master/src/cdab-client/SampleTarget/):
 
-* In [SampleRealOpenSearchRequest](../blob/master/src/cdab-client/SampleTarget/SampleRealOpenSearchRequest.cs), adjust the `GetResponse` method.
-* In [SampleRealOpenSearchable](../blob/master/src/cdab-client/SampleTarget/SampleRealOpenSearchable.cs), adjust the `GetOpenSearchParameters` and `Create` methods.
-* In [SampleWrapper](../blob/master/src/cdab-client/SampleTarget/SampleWrapper.cs), adjust the various members described above according to the offers of the target site and the test scenarios to be implemented. Make sure to return a `SampleRealOpenSearchable` instance in `CreateOpenSearchable`.
+* In [SampleVirtualOpenSearchRequest](../blob/master/src/cdab-client/SampleTarget/SampleVirtualOpenSearchRequest.cs), adjust the `GetResponse` method.
+* In [SampleVirtualOpenSearchable](../blob/master/src/cdab-client/SampleTarget/SampleVirtualOpenSearchable.cs), adjust the `GetOpenSearchParameters` and `Create` methods.
+* In [SampleWrapper](../blob/master/src/cdab-client/SampleTarget/SampleWrapper.cs), adjust the various members described above according to the offers of the target site and the test scenarios to be implemented. Make sure to return a `SampleVirtualOpenSearchable` instance in `CreateOpenSearchable`.
 
 
 ## Change the TargetSiteWrapper class
